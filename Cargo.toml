@@ -26,3 +26,10 @@ lto = true
 codegen-units = 1
 panic = "abort"
 strip = true
+
+[profile.release-with-debug]
+inherits = "release"
+opt-level = 0
+lto = false
+strip = false
+debug = 2

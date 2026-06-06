@@ -11,7 +11,14 @@ rustflags = [
     "link-arg=--llvm-args=-bpf-stack-size=4096",
     "-C",
     "relocation-model=static",
+    "-C",
+    "debuginfo=2",
+    "-C",
+    "link-arg=--btf",
+    "-C",
+    "link-arg=--dump-module=llvm_dump",
 ]
 
 [alias]
 build-bpf = "build --release --target bpfel-unknown-none"
+build-bpf-debug = "build --profile release-with-debug --target bpfel-unknown-none"
